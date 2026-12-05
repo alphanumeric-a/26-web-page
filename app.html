@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coastal Field Notes</title>
+  <style>
+    :root {
+      --ocean-deep: #17474d;
+      --ocean: #28676d;
+      --ocean-pale: #e5f0ed;
+      --sand: #f5f1e8;
+      --ink: #243337;
+      --muted: #5d7073;
+      --line: #d7e0dc;
+      --white: #ffffff;
+      --accent: #a95135;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--ocean-deep);
+    }
+
+    .page-wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 22px 0 38px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--ocean-deep), var(--ocean));
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--white);
+      text-underline-offset: 4px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d9e8df;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 10px;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.08;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin-bottom: 0;
+      color: #eef5f0;
+      font-size: 1.12rem;
+    }
+
+    main.page-wrap {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+      padding-top: 28px;
+      padding-bottom: 44px;
+    }
+
+    .panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgb(23 71 77 / 7%);
+    }
+
+    .panel h2 {
+      margin-bottom: 6px;
+      color: var(--ocean-deep);
+      font-size: 1.6rem;
+    }
+
+    .panel-intro {
+      margin-bottom: 20px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #aebfba;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e0a77f;
+      outline-offset: 2px;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .hint {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .prompt-box {
+      margin: 18px 0;
+      padding: 14px;
+      border-left: 4px solid #c48352;
+      border-radius: 8px;
+      background: #faf3e7;
+    }
+
+    .prompt-box p {
+      margin-bottom: 8px;
+    }
+
+    .prompt-text {
+      color: #584b3d;
+      font-style: italic;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ocean-deep);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0f373c;
+    }
+
+    .secondary-button {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ocean-deep);
+      font-size: 0.85rem;
+    }
+
+    .secondary-button:hover {
+      background: var(--ocean-pale);
+      color: var(--ocean-deep);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .form-message {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--ocean-deep);
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .notes-heading,
+    .filter-row,
+    .note-topline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .notes-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .note-count,
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ocean-pale);
+      color: var(--ocean-deep);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .filter-row {
+      justify-content: flex-start;
+      margin: 18px 0;
+    }
+
+    .filter-row label {
+      margin: 0;
+    }
+
+    .filter-row select {
+      width: auto;
+      min-width: 190px;
+      padding: 7px 10px;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .note-card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fffefa;
+    }
+
+    .note-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .note-date {
+      margin: 4px 0 10px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .note-card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .note-detail {
+      margin: 12px 0;
+    }
+
+    .note-visual {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #55483b;
+      font-style: italic;
+    }
+
+    .empty-state {
+      padding: 24px 16px;
+      border: 1px dashed #aebfba;
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .note-list:empty {
+      display: none;
+    }
+
+    .disclaimer {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .reel-panel {
+      grid-column: 1 / -1;
+    }
+
+    .instagram-embed {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .instagram-embed .instagram-media {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 540px !important;
+      margin: 0 auto !important;
+    }
+
+    footer {
+      padding: 18px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 800px) {
+      main.page-wrap {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+      .page-wrap {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .filter-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .filter-row select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="page-wrap">
+      <a class="back-link" href="scratch.html">← Back to the coastal photo journal</a>
+      <p class="eyebrow">A field journal for curious observers</p>
+      <h1>Coastal Field Notes</h1>
+      <p class="hero-copy">Notice a pattern, record what you see, and build a small photo journal of a changing coast.</p>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="panel" aria-labelledby="new-note-heading">
+      <h2 id="new-note-heading">Record an observation</h2>
+      <p class="panel-intro">Use your own words. These are field observations, not measurements or erosion forecasts.</p>
+
+      <form id="note-form">
+        <div class="field">
+          <label for="visit-date">Visit date</label>
+          <input id="visit-date" name="visit-date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="place">Place or beach area</label>
+          <input id="place" name="place" type="text" maxlength="80" placeholder="For example, La Jolla Cove" required>
+        </div>
+
+        <div class="field">
+          <label for="feature">What caught your eye?</label>
+          <select id="feature" name="feature" required>
+            <option value="">Choose a feature</option>
+            <option value="Bluff layers">Bluff layers and textures</option>
+            <option value="Sand and pebbles">Sand or pebble patterns</option>
+            <option value="Coastal plants">Plants on a slope</option>
+            <option value="Built shoreline">Homes, stairs, fences, or shoreline protections</option>
+            <option value="Other observation">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="water-impression">What did the water look like?</label>
+          <select id="water-impression" name="water-impression">
+            <option value="Not recorded">Not recorded</option>
+            <option value="Quiet surface">Quiet surface</option>
+            <option value="Steady wave activity">Steady wave activity</option>
+            <option value="Energetic surf">Energetic surf</option>
+            <option value="Unsure">I’m not sure</option>
+          </select>
+          <p class="hint">Choose your visual impression; this is not a wave measurement.</p>
+        </div>
+
+        <div class="field">
+          <label for="observation">What did you notice?</label>
+          <textarea id="observation" name="observation" maxlength="600" placeholder="Describe what you saw, without guessing at a cause." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="visual-detail">Color, texture, or pattern <span class="hint">(optional)</span></label>
+          <input id="visual-detail" name="visual-detail" type="text" maxlength="180" placeholder="For example, pale layers, dark wet sand, repeating lines">
+        </div>
+
+        <div class="prompt-box">
+          <p><strong>Science + photography prompt</strong></p>
+          <p id="prompt-text" class="prompt-text" aria-live="polite">What detail would you frame in a photograph, and what question would you ask about it?</p>
+          <button id="prompt-button" class="secondary-button" type="button">Give me another prompt</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Save field note</button>
+        </div>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="saved-notes-heading">
+      <div class="notes-heading">
+        <h2 id="saved-notes-heading">Your field notes</h2>
+        <span id="note-count" class="note-count">0 notes</span>
+      </div>
+
+      <div class="filter-row">
+        <label for="feature-filter">Show</label>
+        <select id="feature-filter">
+          <option value="all">All observations</option>
+          <option value="Bluff layers">Bluff layers and textures</option>
+          <option value="Sand and pebbles">Sand or pebble patterns</option>
+          <option value="Coastal plants">Plants on a slope</option>
+          <option value="Built shoreline">Built shoreline</option>
+          <option value="Other observation">Something else</option>
+        </select>
+      </div>
+
+      <p id="empty-state" class="empty-state">Your saved notes will appear here. Add an observation to start your journal.</p>
+      <div id="note-list" class="note-list" aria-live="polite"></div>
+      <p class="disclaimer">Notes are saved in this browser on this device. They are not uploaded to a server or shared with other visitors.</p>
+    </section>
+
+    <section class="panel reel-panel" aria-labelledby="reel-heading">
+      <h2 id="reel-heading">High water on a changing coast</h2>
+      <p class="panel-intro">A real-world clip of high water meeting coastal cliffs and infrastructure.</p>
+      <div class="instagram-embed">
+        <blockquote class="instagram-media"
+          data-instgrm-permalink="https://www.instagram.com/reel/DgX3zc2vI9C/"
+          data-instgrm-version="14">
+          <a href="https://www.instagram.com/reel/DgX3zc2vI9C/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram</a>
+        </blockquote>
+      </div>
+      <p class="hint">If the Reel does not appear here, use the direct link: <a href="https://www.instagram.com/reel/DgX3zc2vI9C/" target="_blank" rel="noopener noreferrer">Open the Instagram Reel</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-wrap">A personal observation tool for learning to look closely at the coast.</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "coastalFieldNotes.v1";
+    const prompts = [
+      "What detail would you frame in a photograph, and what question would you ask about it?",
+      "Where do you see a change in color, texture, or slope? Describe it before explaining it.",
+      "What is one natural feature and one human-made feature in the same view?",
+      "If you return to this place, what detail would you compare with today’s observation?"
+    ];
+
+    const form = document.getElementById("note-form");
+    const dateInput = document.getElementById("visit-date");
+    const filterInput = document.getElementById("feature-filter");
+    const noteList = document.getElementById("note-list");
+    const noteCount = document.getElementById("note-count");
+    const emptyState = document.getElementById("empty-state");
+    const formMessage = document.getElementById("form-message");
+    const promptText = document.getElementById("prompt-text");
+
+    function localDateString() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      return new Date(now.getTime() - offset * 60000).toISOString().slice(0, 10);
+    }
+
+    dateInput.value = localDateString();
+
+    function loadNotes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    let notes = loadNotes();
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function formatDate(dateValue) {
+      const [year, month, day] = dateValue.split("-").map(Number);
+      return new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(new Date(year, month - 1, day));
+    }
+
+    function makeTextElement(tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function renderNotes() {
+      const selectedFeature = filterInput.value;
+      const visibleNotes = notes
+        .filter(note => selectedFeature === "all" || note.feature === selectedFeature)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      noteList.replaceChildren();
+      noteCount.textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
+      emptyState.hidden = visibleNotes.length > 0;
+      if (notes.length > 0 && visibleNotes.length === 0) {
+        emptyState.textContent = "No notes match this feature yet. Choose another filter to see more.";
+      } else if (notes.length === 0) {
+        emptyState.textContent = "Your saved notes will appear here. Add an observation to start your journal.";
+      }
+
+      visibleNotes.forEach(note => {
+        const card = document.createElement("article");
+        card.className = "note-card";
+
+        const topLine = document.createElement("div");
+        topLine.className = "note-topline";
+        topLine.append(
+          makeTextElement("h3", "", note.place),
+          makeTextElement("span", "tag", note.feature)
+        );
+
+        const date = makeTextElement("p", "note-date", formatDate(note.date));
+        const water = makeTextElement("p", "hint", `Water impression: ${note.water}`);
+        const observation = makeTextElement("p", "note-detail", note.observation);
+
+        card.append(topLine, date, water, observation);
+        if (note.visualDetail) {
+          card.append(makeTextElement("p", "note-visual", `Visual detail: ${note.visualDetail}`));
+        }
+
+        const deleteButton = makeTextElement("button", "secondary-button", "Remove note");
+        deleteButton.type = "button";
+        deleteButton.setAttribute("aria-label", `Remove note from ${note.place}`);
+        deleteButton.addEventListener("click", () => {
+          notes = notes.filter(savedNote => savedNote.id !== note.id);
+          saveNotes();
+          renderNotes();
+          formMessage.textContent = "Note removed.";
+        });
+        card.append(deleteButton);
+        noteList.append(card);
+      });
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const note = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        date: formData.get("visit-date"),
+        place: formData.get("place").trim(),
+        feature: formData.get("feature"),
+        water: formData.get("water-impression"),
+        observation: formData.get("observation").trim(),
+        visualDetail: formData.get("visual-detail").trim()
+      };
+
+      notes.unshift(note);
+      const saved = saveNotes();
+      filterInput.value = "all";
+      renderNotes();
+      form.reset();
+      dateInput.value = localDateString();
+      formMessage.textContent = saved
+        ? "Field note saved in this browser."
+        : "Note added for this visit, but this browser could not save it for later.";
+    });
+
+    filterInput.addEventListener("change", renderNotes);
+
+    let promptIndex = 0;
+    document.getElementById("prompt-button").addEventListener("click", () => {
+      promptIndex = (promptIndex + 1) % prompts.length;
+      promptText.textContent = prompts[promptIndex];
+    });
+
+    renderNotes();
+  </script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
